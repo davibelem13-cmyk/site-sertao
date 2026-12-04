@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #faf8f4;
+  --bg-sand: #f4efe6;
+  --bg-sand-deep: #e8dfd1;
+  --olive-deep: #193226;
+  --olive-mid: #274736;
+  --olive-sage: #3e5c48;
+  --graphite: #1b1e1c;
+  --graphite-muted: #555c57;
+  --offer-orange: #e45a24;
+  --offer-orange-hover: #c94816;
+}
+
+@theme inline {
+  --color-ivory: var(--bg-ivory);
+  --color-sand: var(--bg-sand);
+  --color-sand-deep: var(--bg-sand-deep);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-mid: var(--olive-mid);
+  --color-olive-sage: var(--olive-sage);
+  --color-graphite: var(--graphite);
+  --color-graphite-muted: var(--graphite-muted);
+  --color-offer: var(--offer-orange);
+  --color-offer-hover: var(--offer-orange-hover);
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--graphite);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-bricolage), var(--font-plus-jakarta), sans-serif;
+}
+
+/* Subtle architectural noise texture for editorial bands */
+.editorial-grain {
+  background-image: radial-gradient(rgba(25, 50, 38, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.hero-kenburns {
+  animation: slowZoom 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-kenburns {
+    animation: none !important;
+    transform: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: #b7b1a4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--olive-mid);
+}
